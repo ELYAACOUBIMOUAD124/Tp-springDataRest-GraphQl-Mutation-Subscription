@@ -1,0 +1,45 @@
+type Query{
+    getAllEtudiants : [Etudiant]
+    getEtudiantById(id:Float):Etudiant
+    getAllCentres:[Centre]
+    getCentreById(id:Float):Centre
+}
+
+type Mutation{
+    addEtudiant(etudiantDTO : EtudiantDTO):Etudiant
+    updateEtudiant(id:Float,etudiantDTO : EtudiantDTO):Etudiant
+    deleteEtudiant(id:Float):String
+}
+
+type Subscription{
+    etudiantAdded: Etudiant
+    etudiantMoved: String
+}
+
+enum Genre {
+    Homme
+    Femme
+}
+
+type Etudiant{
+    id:Float
+    nom:String
+    prenom:String
+    age:Int
+    genre:Genre
+    centre:Centre
+}
+
+type Centre{
+    id:Float
+    nomCentre:String
+    adresse:String
+    etudiants:[Etudiant]
+}
+
+input EtudiantDTO{
+    nom:String
+    prenom:String
+    genre:Genre
+    centreId:Float
+}
